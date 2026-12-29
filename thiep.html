@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới Online</title>
+    <link rel="stylesheet" href="thiep.css">
+</head>
+<body>
+
+<div class="wedding-page">
+
+    <!-- TRANG BÌA -->
+    <section class="hero">
+        <img src="image/flower4-decoration.png" class="flower hero-flower-left" alt="">
+        <img src="image/flower4-decoration.png" class="flower hero-flower-right" alt="">
+
+        <div class="hero-card">
+            <p class="small-text">SAVE THE DATE</p>
+            <div class="names-cover">
+                <span>Viết Đức</span>
+                <span>&</span>
+                <span>Uyên Nhi</span>
+            </div>
+            <p class="cover-date">17 · 01 · 2027</p>
+        </div>
+
+        <p class="scroll-text">SCROLL DOWN</p>
+        <div class="scroll-line"></div>
+    </section>
+
+    <!-- THÔNG TIN LỄ CƯỚI -->
+    <section class="section invitation">
+        <img src="image/leaf1-bloom.png" class="flower corner-flower" alt="">
+
+        <h2>THÔNG TIN LỄ CƯỚI</h2>
+        <p class="subtitle">TRÂN TRỌNG BÁO TIN</p>
+        <p class="intro">
+            LỄ THÀNH HÔN CỦA CHÚNG TÔI
+        </p>
+
+        <div class="family">
+            <div>
+                <h4>NHÀ TRAI</h4>
+                <p>Ông Bà ................................</p>
+                <p>Địa chỉ: ................................</p>
+            </div>
+            <div class="family-divider"></div>
+            <div>
+                <h4>NHÀ GÁI</h4>
+                <p>Ông Bà ................................</p>
+                <p>Địa chỉ: ................................</p>
+            </div>
+        </div>
+
+        <p class="parents">TRÂN TRỌNG BÁO TIN</p>
+        <h1 class="couple-name">
+            Viết Đức
+            <span>&</span>
+            Uyên Nhi
+        </h1>
+
+        <p class="ceremony-text">
+            LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH TẠI
+        </p>
+        <p class="venue">TƯ GIA NHÀ TRAI</p>
+        <p class="time-label">VÀO LÚC</p>
+        <h2 class="time">10:00</h2>
+
+        <div class="date-box">
+            <span>CHỦ NHẬT</span>
+            <strong>17</strong>
+            <span>THÁNG 01</span>
+        </div>
+
+        <h3 class="year">2027</h3>
+        <p class="lunar-date">(TỨC NGÀY 17 THÁNG 12 NĂM BÍNH NGỌ)</p>
+
+        
+        
+        <!-- ALBUM ẢNH CƯỚI -->
+        <div class="album-section">
+            <h2>ALBUM ẢNH CƯỚI</h2>
+            <p class="subtitle">HẠNH PHÚC LÀ KHI CÓ NHAU</p>
+
+            <div class="album">
+
+                <button class="album-btn prev"
+                        id="prevPhoto"
+                        type="button">‹</button>
+
+                <!-- KHU VỰC HIỂN THỊ ALBUM 3D -->
+                <div class="album-stage" id="albumStage">
+                    <!-- JavaScript tự động tạo 6 ảnh ở đây -->
+                </div>
+
+                <button class="album-btn next"
+                        id="nextPhoto"
+                        type="button">›</button>
+
+            </div>
+
+            <!-- DẤU CHẤM CHỌN ẢNH -->
+            <div class="photo-dots" id="photoDots"></div>
+        </div>
+
+        <!-- KHUNG XEM ẢNH PHÓNG TO -->
+        <div class="photo-viewer" id="photoViewer">
+
+            <span class="viewer-close"
+                onclick="closePhoto()">&times;</span>
+
+            <button class="viewer-btn viewer-prev"
+                    onclick="changeViewerPhoto(-1)">‹</button>
+
+            <img id="viewerImage"
+                src=""
+                alt="Ảnh cưới phóng to">
+
+            <button class="viewer-btn viewer-next"
+                    onclick="changeViewerPhoto(1)">›</button>
+
+        </div>
+
+    </section>
+
+    <!-- THÔNG TIN TIỆC CƯỚI -->
+    <section class="section party">
+        <img src="cuoiduc/image/flower4.png" class="flower party-flower" alt="">
+
+        <h2>THÔNG TIN TIỆC CƯỚI</h2>
+        <p class="subtitle">TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:</p>
+
+        <h2 class="time">17:00</h2>
+
+        <div class="date-box">
+            <span>CHỦ NHẬT</span>
+            <strong>17</strong>
+            <span>THÁNG 01</span>
+        </div>
+        <h3 class="year">2027</h3>
+
+        <div class="schedule">
+            <div>
+                <small>ĐÓN KHÁCH</small><br>
+                <strong>17:00</strong>
+            </div><br>
+            <div>
+                <small>KHAI TIỆC</small><br>
+                <strong>18:00</strong>
+            </div><br>
+        </div>
+
+        <h3 class="party-title">CÙNG ĐẾN CHUNG VUI</h3><br>
+        <p>Rất hân hạnh được đón tiếp quý khách!</p>
+
+        <!-- LỊCH -->
+        <div class="calendar">
+            <h4>Tháng 01 / 2027</h4>
+            <div class="calendar-grid" id="calendar">
+                <span>T2</span><span>T3</span><span>T4</span>
+                <span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+            </div>
+        </div>
+
+        <p class="calendar-note">Thân mời bạn đến chung vui</p>
+
+        <!-- XÁC NHẬN -->
+        <a class="confirm-btn" href="#rsvp">XÁC NHẬN THAM DỰ</a>
+    </section>
+
+    <!-- ĐỊA ĐIỂM -->
+    <section class="section location">
+        <h2>TIỆC CƯỚI SẼ TỔ CHỨC TẠI</h2>
+        <p class="subtitle">Trân trọng kính mời quý khách đến chung vui</p>
+
+        <h3>NHÀ TRAI</h3>
+        <p>Địa chỉ tổ chức tiệc cưới</p>
+
+        <div class="map">
+            <iframe
+                src="https://www.google.com/maps?q=Ha+Noi&output=embed"
+                width="100%" height="280"
+                style="border:0"
+                loading="lazy">
+            </iframe>
+        </div>
+        <a class="confirm-btn" href="https://www.google.com/maps" target="_blank">
+            XEM BẢN ĐỒ
+        </a>
+    </section>
+
+    <!-- XÁC NHẬN THAM DỰ -->
+    <section class="section rsvp" id="rsvp">
+        <h2>XÁC NHẬN THAM DỰ</h2>
+        <p>Chúng mình rất mong được đón tiếp bạn!</p>
+
+        <form id="rsvpForm">
+            <input type="text" placeholder="Tên của bạn" required>
+            <select required>
+                <option value="">Bạn sẽ tham dự chứ?</option>
+                <option>Có, mình sẽ đến</option>
+                <option>Xin lỗi, mình không thể đến</option>
+            </select>
+            <textarea placeholder="Gửi lời chúc đến cô dâu chú rể"></textarea>
+            <button type="submit">GỬI LỜI CHÚC</button>
+        </form>
+        <p id="rsvpMessage"></p>
+    </section>
+
+
+    <!-- SECTION HỘP QUÀ MỪNG -->
+    <section class="gift-section" id="giftSection">
+
+        <h2>HỘP QUÀ MỪNG</h2>
+
+        <p class="gift-subtitle">
+            Gửi lời chúc và món quà yêu thương đến chúng mình
+        </p>
+
+        <div class="gift-container">
+
+            <!-- HỘP QUÀ NHỎ 1 -->
+            <div class="gift-mini gift-mini-1">
+                <img src="image/lien_hoa_pink.png" alt="Hộp quà 1">
+            </div>
+
+            <!-- HỘP QUÀ NHỎ 2 -->
+            <div class="gift-mini gift-mini-2">
+                <img src="image/sanctuary_purple.png" alt="Hộp quà 2">
+            </div>
+
+            <!-- HỘP QUÀ NHỎ 3 -->
+            <div class="gift-mini gift-mini-3">
+                <img src="image/santorini_blue.png" alt="Hộp quà 3">
+            </div>
+
+            <!-- HỘP QUÀ NHỎ 4 -->
+            <div class="gift-mini gift-mini-4">
+                <img src="image/secret_garden_green.png" alt="Hộp quà 4">
+            </div>
+
+            <!-- HỘP QUÀ NHỎ 5 -->
+            <div class="gift-mini gift-mini-5">
+                <img src="image/spring_garden_blue.png" alt="Hộp quà 5">
+            </div>
+
+            <!-- HỘP QUÀ NHỎ 6 -->
+            <div class="gift-mini gift-mini-6">
+                <img src="image/lien_hoa_pink.png" alt="Hộp quà 6">
+            </div>
+
+            <!-- HỘP QUÀ CHÍNH -->
+            <div class="gift-main" onclick="openGift()">
+
+                <img src="image/glass_garden_pink.png" alt="Hộp quà mừng cưới">
+
+                <div class="confetti-container" id="confettiContainer"></div>
+
+            </div>
+
+        </div>
+
+        <p class="gift-hint">♡ Nhấn vào hộp quà để mở ♡</p>
+
+        <!-- POPUP HỘP QUÀ MỪNG -->
+        <div class="qr-popup" id="qrPopup">
+
+            <div class="qr-modal">
+
+                <!-- Tiêu đề -->
+                <div class="qr-header">
+                    <h2>HỘP QUÀ MỪNG</h2>
+
+                    <button class="qr-close" onclick="closeGift()">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Nội dung -->
+                <div class="qr-content">
+
+                    <!-- QR CÔ DÂU -->
+                    <div class="qr-item">
+
+                        <p class="qr-name">Cô Dâu - [Tên cô dâu]</p>
+
+                        <div class="qr-image">
+                            <img src="image/qr-1.jpg"
+                                alt="QR Cô Dâu">
+                        </div>
+
+                        <div class="qr-info">
+                            <p>[Tên ngân hàng]</p>
+                            <p>[Số tài khoản]</p>
+                            <p>[Tên chủ tài khoản]</p>
+                        </div>
+
+                        <a href="image/qr-1.jpg"
+                        download="QR-Co-Dau.jpg"
+                        class="qr-download">
+                            ♧ Lưu QR
+                        </a>
+
+                    </div>
+
+                    <!-- QR CHÚ RỂ -->
+                    <div class="qr-item">
+
+                        <p class="qr-name">Chú Rể - [Tên chú rể]</p>
+
+                        <div class="qr-image">
+                            <img src="image/qr-2.jpg"
+                                alt="QR Chú Rể">
+                        </div>
+
+                        <div class="qr-info">
+                            <p>[Tên ngân hàng]</p>
+                            <p>[Số tài khoản]</p>
+                            <p>[Tên chủ tài khoản]</p>
+                        </div>
+
+                        <a href="image/qr-2.jpg"
+                        download="QR-Chu-Re.jpg"
+                        class="qr-download">
+                            ♧ Lưu QR
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- KẾT THÚC -->
+    <footer class="footer">
+        <p>THANK YOU</p>
+        <h2>Hẹn gặp bạn trong ngày vui!</h2>
+        <p>WITH LOVE ♥</p>
+    </footer>
+
+</div>
+
+<script src="thiep.js"></script>
+</body>
+</html>
