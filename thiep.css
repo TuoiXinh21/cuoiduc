@@ -536,118 +536,72 @@ section {
     background: #ad596e;
 }
 
-/* ========================================
-   KHUNG XEM ẢNH PHÓNG TO
-======================================== */
-
-/* POPUP ẢNH CƯỚI NHỎ GỌN */
+/* ===== KHUNG XEM ẢNH PHÓNG TO ===== */
 .photo-viewer {
     position: fixed;
-    top: 80%;
-    left: -128px;
-
-    width: 100vw;
-    height: 80vh;
-
-    background: rgba(60, 58, 59, 0.95);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
-
-    z-index: 99999;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transform: translateY(-50%) scale(0.95);
-    transition: all 0.3s ease;
+    inset: 0;
+    z-index: 1000;
+    display: none;          /* ẩn cho tới khi bấm vào ảnh */
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 12, 14, .92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .photo-viewer.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(-50%) scale(1);
+    display: block;
 }
 
-#viewerImage {
-    max-width: 90%;
-    max-height: 90%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
+/* đưa khung ảnh lên trên các phần phía sau */
+.invitation:has(.photo-viewer.show) {
+    z-index: 1001;
 }
 
-/* Nút đóng */
-.viewer-close {
-    top: 5px;
-    right: 12px;
-    font-size: 32px;
-}
-
-/* Nút chuyển ảnh */
-.viewer-prev {
-    left: 5px;
-}
-
-.viewer-next {
-    right: 5px;
-}
-
-.viewer-btn {
-    width: 35px;
-    height: 35px;
-    font-size: 24px;
-}
-
-.viewer-close {
-    position: absolute;
-    top: 15px;
-    right: 30px;
-
-    color: white;
-    font-size: 45px;
-
-    cursor: pointer;
-    z-index: 10;
-}
-
-.viewer-btn {
+.photo-viewer #viewerImage {
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    max-width: 92vw;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+    animation: zoomAnh .35s ease;
+}
 
-    width: 50px;
-    height: 50px;
+@keyframes zoomAnh {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
 
-    border: none;
+.photo-viewer .viewer-close,
+.photo-viewer .viewer-btn {
+    position: absolute;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .35);
     border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-
-    font-size: 35px;
+    background: rgba(255, 255, 255, .15);
+    color: #fff;
+    font-size: 28px;
+    line-height: 40px;
+    text-align: center;
     cursor: pointer;
-
-    transition: 0.3s;
 }
 
-.viewer-btn:hover {
-    background: #bd6d83;
-}
+.photo-viewer .viewer-close { top: 16px; right: 16px; }
+.photo-viewer .viewer-prev  { left: 10px; right: auto; top: calc(50% - 22px); transform: none; }
+.photo-viewer .viewer-next  { right: 10px; left: auto; top: calc(50% - 22px); transform: none; }
 
-.viewer-prev {
-    left: 25px;
-}
-
-.viewer-next {
-    right: 25px;
-}
-
+.photo-viewer .viewer-close:hover,
+.photo-viewer .viewer-btn:hover { background: #cc5c6d; }
 /* ========================================
    RESPONSIVE - TABLET
 ======================================== */
@@ -824,6 +778,14 @@ section {
 .calendar-note {
     margin-bottom: 30px;
 }
+/* ===== ĐẾM NGƯỢC NGÀY ===== */
+.countdown {
+    margin: 9px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
 
 /* ==============================
    NÚT XÁC NHẬN
@@ -976,7 +938,7 @@ section {
 ============================== */
 
 .section {
-    animation: fadeIn 1s ease both;
+    animation: fadeIn 1s ease backwards;
 }
 
 @keyframes fadeIn {
@@ -987,7 +949,7 @@ section {
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
     }
 }
 
@@ -1316,7 +1278,7 @@ section {
 }
 
 /* ========================================
-   7 HỘP QUÀ NHỎ
+   6 HỘP QUÀ NHỎ
 ======================================== */
 
 .gift-mini {
@@ -1986,7 +1948,7 @@ section {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    display: flex;
+    display: none;          /* tắt nhạc: ẩn 4 vạch */
     align-items: flex-end;
     gap: 2.5px;
     height: 18px;
@@ -2027,3 +1989,26 @@ section {
 .music-btn .bars { display: none; }              /* tắt: ẩn 4 vạch */
 .music-btn.playing .bars { display: flex; }      /* phát: hiện 4 vạch */
 .music-btn.playing .icon-off { display: none; }  /* phát: ẩn nốt nhạc */
+
+/* ===== DANH SÁCH LỜI CHÚC ===== */
+.wish-list {
+    max-width: 650px;
+    max-height: 360px;
+    margin: 20px auto 0;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.wish-item {
+    margin-bottom: 10px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #e1b6bf;
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.wish-item p {
+    margin-top: 5px;
+}
