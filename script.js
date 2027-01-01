@@ -163,3 +163,78 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+// ===== ÂM THANH MỞ THIỆP =====
+(() => {
+    const openBtn = document.querySelector(".open-btn");
+    let opening = false;
+
+    // Tiếng giấy sột soạt
+    function paperSound(ctx, out) {
+        const length = Math.floor(ctx.sampleRate * 0.45);
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / length);
+        }
+
+        const source = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        source.buffer = buffer;
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1200, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(5000, ctx.currentTime + 0.45);
+        gain.gain.value = 0.25;
+
+        source.connect(filter).connect(gain).connect(out);
+        source.start();
+    }
+
+    // Một tiếng chuông
+    function bell(ctx, out, freq, delay) {
+        const start = ctx.currentTime + delay;
+        [[1, 0.16], [2, 0.05], [3, 0.02]].forEach(([multi, volume]) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.frequency.value = freq * multi;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.5);
+            osc.connect(gain).connect(out);
+            osc.start(start);
+            osc.stop(start + 1.6);
+        });
+    }
+
+    openBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (opening) return;
+        opening = true;
+
+        const go = () => { window.location.href = openBtn.href; };
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return go();
+
+        const ctx = new AudioCtx();
+        ctx.resume();
+        paperSound(ctx, ctx.destination);
+
+        // Đô - Mi - Son - Đố - Mí
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+            bell(ctx, ctx.destination, freq, 0.3 + i * 0.13);
+        });
+
+        // Mờ dần trang bìa
+        document.body.style.transition = "opacity .7s ease .9s";
+        document.body.style.opacity = "0";
+
+        setTimeout(go, 1700);
+    });
+
+    // Khi khách bấm "Quay lại" thì hiện lại trang bìa
+    window.addEventListener("pageshow", () => {
+        opening = false;
+        document.body.style.transition = "";
+        document.body.style.opacity = "";
+    });
+})();

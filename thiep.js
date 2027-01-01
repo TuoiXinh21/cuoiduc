@@ -431,3 +431,29 @@ document.addEventListener("keydown", function(e) {
         closeGift();
     }
 });
+
+// ===== NÚT NHẠC =====
+(() => {
+    const btn = document.getElementById("musicBtn");
+    const music = document.getElementById("bgMusic");
+
+    const sync = () => {
+        btn.classList.toggle("playing", !music.paused);
+        btn.setAttribute("aria-pressed", String(!music.paused));
+    };
+    music.addEventListener("play", sync);
+    music.addEventListener("pause", sync);
+
+    const play = () => music.play().catch(() => {});
+
+    btn.addEventListener("click", () => {
+        music.paused ? play() : music.pause();
+    });
+
+    // Tự phát khi khách chạm vào trang lần đầu
+    const firstTouch = (e) => {
+        document.removeEventListener("click", firstTouch);
+        if (!btn.contains(e.target)) play();
+    };
+    document.addEventListener("click", firstTouch);
+})();
